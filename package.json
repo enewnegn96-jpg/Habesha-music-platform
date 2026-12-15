@@ -1,0 +1,18 @@
+{
+  "name": "habesha-music-api",
+  "version": "3.0.0",
+  "private": true,
+  "description": "API for HABESHA MUSIC & AFROBEAT: approved official Spotify/YouTube links, admin import, YouTube Data API search",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
