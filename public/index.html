@@ -678,6 +678,48 @@ render();
 <footer style="text-align:center; padding:18px 12px 95px; color:#a1a1aa; font-size:13px;">
   © 2026 Habesha Music · Developed by <strong style="color:#e5c158;">Liyuneh Mebrahitu</strong>
 </footer>
+<script>
+(function () {
+  if (!("mediaSession" in navigator)) return;
+  let activeAudio = null;
+
+  document.addEventListener("play", function (e) {
+    const el = e.target;
+    if (!el || el.tagName !== "AUDIO") return;
+    activeAudio = el;
+
+    const titleEl = document.querySelector(".player-title, #playerTitle, #npTitle, .np-title");
+    const artistEl = document.querySelector(".player-artist, #playerArtist, #npArtist, .np-artist");
+    const title = (titleEl && titleEl.textContent.trim()) || "Habesha Music";
+    const artist = (artistEl && artistEl.textContent.trim()) || "Habesha Music & Afrobeat";
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: title,
+      artist: artist,
+      album: "Habesha Music"
+    });
+    navigator.mediaSession.playbackState = "playing";
+  }, true);
+
+  document.addEventListener("pause", function (e) {
+    if (e.target && e.target.tagName === "AUDIO") {
+      navigator.mediaSession.playbackState = "paused";
+    }
+  }, true);
+
+  navigator.mediaSession.setActionHandler("play", function () {
+    if (activeAudio) activeAudio.play();
+  });
+  navigator.mediaSession.setActionHandler("pause", function () {
+    if (activeAudio) activeAudio.pause();
+  });
+  navigator.mediaSession.setActionHandler("seekto", function (details) {
+    if (activeAudio && typeof details.seekTime === "number") {
+      activeAudio.currentTime = details.seekTime;
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
