@@ -96,3 +96,62 @@ INSERT OR IGNORE INTO categories (slug, name_en, name_am, sort) VALUES
   ('gospel',        'Gospel Music',        'ወንጌላዊ ሙዚቃ',        6),
   ('international', 'International Music', 'ዓለም አቀፍ ሙዚቃ',     7),
   ('trending',      'Trending Music',      'ወቅታዊ ሙዚቃ',         8);
+INSERT OR IGNORE INTO songs (
+  title, artist_name, category_id, provider, kind,
+  external_id, external_url, embed_url, thumbnail_url,
+  rights_confirmed, status, published, created_by
+) VALUES
+-- Teddy Afro
+('Merkeb', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'BQSgYf4IfMg', 'https://www.youtube.com/watch?v=BQSgYf4IfMg', 'https://www.youtube.com/embed/BQSgYf4IfMg', 'https://i.ytimg.com/vi/BQSgYf4IfMg/hqdefault.jpg', 1, 'approved', 1, 'admin'),
+('Ououtaye', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '7NRNbvqYpy4', 'https://www.youtube.com/watch?v=7NRNbvqYpy4', 'https://www.youtube.com/embed/7NRNbvqYpy4', 'https://i.ytimg.com/vi/7NRNbvqYpy4/hqdefault.jpg', 1, 'approved', 1, 'admin'),
+('Mar eske Tuwaf (Fikir Eske Meqabir)', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'mFzHpK7ibfo', 'https://www.youtube.com/watch?v=mFzHpK7ibfo', 'https://www.youtube.com/embed/mFzHpK7ibfo', 'https://i.ytimg.com/vi/mFzHpK7ibfo/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Alamin', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'xE-9kJOPbxE', 'https://www.youtube.com/watch?v=xE-9kJOPbxE', 'https://www.youtube.com/embed/xE-9kJOPbxE', 'https://i.ytimg.com/vi/xE-9kJOPbxE/hqdefault.jpg', 1, 'approved', 1, 'admin'),
+('Tikur Sew', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '3ec4HRr6I0g', 'https://www.youtube.com/watch?v=3ec4HRr6I0g', 'https://www.youtube.com/embed/3ec4HRr6I0g', 'https://i.ytimg.com/vi/3ec4HRr6I0g/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Nigeregn Kalshign', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'ZWPeWQmGP7I', 'https://www.youtube.com/watch?v=ZWPeWQmGP7I', 'https://www.youtube.com/embed/ZWPeWQmGP7I', 'https://i.ytimg.com/vi/ZWPeWQmGP7I/hqdefault.jpg', 1, 'approved', 1, 'admin'),
+('Abebeyosh', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '_754Mh8Mt9M', 'https://www.youtube.com/watch?v=_754Mh8Mt9M', 'https://www.youtube.com/embed/_754Mh8Mt9M', 'https://i.ytimg.com/vi/_754Mh8Mt9M/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Sememene (GuReggae)', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'nw443G62EQc', 'https://www.youtube.com/watch?v=nw443G62EQc', 'https://www.youtube.com/embed/nw443G62EQc', 'https://i.ytimg.com/vi/nw443G62EQc/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Tayegn', 'Teddy Afro', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'pRHWe6Lz2mY', 'https://www.youtube.com/watch?v=pRHWe6Lz2mY', 'https://www.youtube.com/embed/pRHWe6Lz2mY', 'https://i.ytimg.com/vi/pRHWe6Lz2mY/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+
+-- Tamrat Desta
+('Shegnun', 'Tamrat Desta', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'jHsaebUzQAQ', 'https://www.youtube.com/watch?v=jHsaebUzQAQ', 'https://www.youtube.com/embed/jHsaebUzQAQ', 'https://i.ytimg.com/vi/jHsaebUzQAQ/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Sayat', 'Tamrat Desta', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'Z4rVP4USyrA', 'https://www.youtube.com/watch?v=Z4rVP4USyrA', 'https://www.youtube.com/embed/Z4rVP4USyrA', 'https://i.ytimg.com/vi/Z4rVP4USyrA/hqdefault.jpg', 1, 'approved', 1, 'admin'),
+('Sewmekrosh', 'Tamrat Desta', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'VDBS0mqGUPI', 'https://www.youtube.com/watch?v=VDBS0mqGUPI', 'https://www.youtube.com/embed/VDBS0mqGUPI', 'https://i.ytimg.com/vi/VDBS0mqGUPI/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Tamrat Desta Best 6 Musics', 'Tamrat Desta', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'im-W7D69o9Q', 'https://www.youtube.com/watch?v=im-W7D69o9Q', 'https://www.youtube.com/embed/im-W7D69o9Q', 'https://i.ytimg.com/vi/im-W7D69o9Q/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+
+-- Eyob Mekonnen
+('Yzebarkalu', 'Eyob Mekonnen', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'DxGu_SFPZgg', 'https://www.youtube.com/watch?v=DxGu_SFPZgg', 'https://www.youtube.com/embed/DxGu_SFPZgg', 'https://i.ytimg.com/vi/DxGu_SFPZgg/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Debzzesh', 'Eyob Mekonnen', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'O0U5u7QjND8', 'https://www.youtube.com/watch?v=O0U5u7QjND8', 'https://www.youtube.com/embed/O0U5u7QjND8', 'https://i.ytimg.com/vi/O0U5u7QjND8/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Endatefash', 'Eyob Mekonnen', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'Ddpd0s_x_Pg', 'https://www.youtube.com/watch?v=Ddpd0s_x_Pg', 'https://www.youtube.com/embed/Ddpd0s_x_Pg', 'https://i.ytimg.com/vi/Ddpd0s_x_Pg/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Semawachew Siamugn', 'Eyob Mekonnen', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '7pJqK1vUGDk', 'https://www.youtube.com/watch?v=7pJqK1vUGDk', 'https://www.youtube.com/embed/7pJqK1vUGDk', 'https://i.ytimg.com/vi/7pJqK1vUGDk/sddefault.jpg', 1, 'approved', 1, 'admin'),
+
+-- Dawit Tsige
+('Kal Kidan', 'Dawit Tsige', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'LF3MeeH6U4Y', 'https://www.youtube.com/watch?v=LF3MeeH6U4Y', 'https://www.youtube.com/embed/LF3MeeH6U4Y', 'https://i.ytimg.com/vi/LF3MeeH6U4Y/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Asechelosh', 'Dawit Tsige', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '93XiEdt8iVA', 'https://www.youtube.com/watch?v=93XiEdt8iVA', 'https://www.youtube.com/embed/93XiEdt8iVA', 'https://i.ytimg.com/vi/93XiEdt8iVA/sddefault.jpg', 1, 'approved', 1, 'admin'),
+('Wude Wude', 'Dawit Tsige', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'dyeF0kCJhUw', 'https://www.youtube.com/watch?v=dyeF0kCJhUw', 'https://www.youtube.com/embed/dyeF0kCJhUw', 'https://i.ytimg.com/vi/dyeF0kCJhUw/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Keteraraw Mado', 'Hailu Amerga & Dawit Tsige', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'asZszsycNNs', 'https://www.youtube.com/watch?v=asZszsycNNs', 'https://www.youtube.com/embed/asZszsycNNs', 'https://i.ytimg.com/vi/asZszsycNNs/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+
+-- Tilahun Gessesse
+('Lantchi Biye', 'Tilahun Gessesse', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'd6zMyByZquw', 'https://www.youtube.com/watch?v=d6zMyByZquw', 'https://www.youtube.com/embed/d6zMyByZquw', 'https://i.ytimg.com/vi/d6zMyByZquw/sddefault.jpg', 1, 'approved', 1, 'admin'),
+('Ere Endet', 'Tilahun Gessesse', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'ZuJtcUqe2ps', 'https://www.youtube.com/watch?v=ZuJtcUqe2ps', 'https://www.youtube.com/embed/ZuJtcUqe2ps', 'https://i.ytimg.com/vi/ZuJtcUqe2ps/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Bemishit Chereka (Wubeten Ayenat)', 'Tilahun Gessesse', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'xmLmdf_Jf8s', 'https://www.youtube.com/watch?v=xmLmdf_Jf8s', 'https://www.youtube.com/embed/xmLmdf_Jf8s', 'https://i.ytimg.com/vi/xmLmdf_Jf8s/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Tilahun Gessesse Best 5 Classics', 'Tilahun Gessesse', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'dvnCWCH8Ifc', 'https://www.youtube.com/watch?v=dvnCWCH8Ifc', 'https://www.youtube.com/embed/dvnCWCH8Ifc', 'https://i.ytimg.com/vi/dvnCWCH8Ifc/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+
+-- Aster Aweke
+('Gela Gela', 'Aster Aweke', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '6OCBxSC0r4g', 'https://www.youtube.com/watch?v=6OCBxSC0r4g', 'https://www.youtube.com/embed/6OCBxSC0r4g', 'https://i.ytimg.com/vi/6OCBxSC0r4g/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Teyim', 'Aster Aweke', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '0bIk1rogats', 'https://www.youtube.com/watch?v=0bIk1rogats', 'https://www.youtube.com/embed/0bIk1rogats', 'https://i.ytimg.com/vi/0bIk1rogats/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Yeserge Tzitaw', 'Aster Aweke', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'lYI09MMFK34', 'https://www.youtube.com/watch?v=lYI09MMFK34', 'https://www.youtube.com/embed/lYI09MMFK34', 'https://i.ytimg.com/vi/lYI09MMFK34/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Asters Ballads (Full Album)', 'Aster Aweke', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'TBkH-fg9DOQ', 'https://www.youtube.com/watch?v=TBkH-fg9DOQ', 'https://www.youtube.com/embed/TBkH-fg9DOQ', 'https://i.ytimg.com/vi/TBkH-fg9DOQ/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+
+-- Ephrem Tamiru
+('Akale', 'Ephrem Tamiru', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'kzXPkoD3Lwg', 'https://www.youtube.com/watch?v=kzXPkoD3Lwg', 'https://www.youtube.com/embed/kzXPkoD3Lwg', 'https://i.ytimg.com/vi/kzXPkoD3Lwg/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Metadel New', 'Ephrem Tamiru', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', '8yRY1GnDv8o', 'https://www.youtube.com/watch?v=8yRY1GnDv8o', 'https://www.youtube.com/embed/8yRY1GnDv8o', 'https://i.ytimg.com/vi/8yRY1GnDv8o/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Aman Nesh Woy', 'Ephrem Tamiru', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'XkYZ9qlIDE0', 'https://www.youtube.com/watch?v=XkYZ9qlIDE0', 'https://www.youtube.com/embed/XkYZ9qlIDE0', 'https://i.ytimg.com/vi/XkYZ9qlIDE0/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Kim Alyzim Banchi', 'Ephrem Tamiru', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'JhncvKQT9oE', 'https://www.youtube.com/watch?v=JhncvKQT9oE', 'https://www.youtube.com/embed/JhncvKQT9oE', 'https://i.ytimg.com/vi/JhncvKQT9oE/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Konjo Lij Nesh', 'Ephrem Tamiru', (SELECT id FROM categories WHERE slug = 'ethiopian'), 'youtube', 'video', 'EPPlJjJeEJc', 'https://www.youtube.com/watch?v=EPPlJjJeEJc', 'https://www.youtube.com/embed/EPPlJjJeEJc', 'https://i.ytimg.com/vi/EPPlJjJeEJc/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+
+-- Temesgen Taniqo (Habesha Music)
+('Resani Aytbelni', 'Temesgen Taniqo', (SELECT id FROM categories WHERE slug = 'habesha'), 'youtube', 'video', 'rzJAZfZu758', 'https://www.youtube.com/watch?v=rzJAZfZu758', 'https://www.youtube.com/embed/rzJAZfZu758', 'https://i.ytimg.com/vi/rzJAZfZu758/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Zegedseni Aykonen', 'Temesgen Taniqo', (SELECT id FROM categories WHERE slug = 'habesha'), 'youtube', 'video', 'A1P-Do-aOiQ', 'https://www.youtube.com/watch?v=A1P-Do-aOiQ', 'https://www.youtube.com/embed/A1P-Do-aOiQ', 'https://i.ytimg.com/vi/A1P-Do-aOiQ/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Momonaye', 'Temesgen Taniqo', (SELECT id FROM categories WHERE slug = 'habesha'), 'youtube', 'video', 'eGkXzBayXU4', 'https://www.youtube.com/watch?v=eGkXzBayXU4', 'https://www.youtube.com/embed/eGkXzBayXU4', 'https://i.ytimg.com/vi/eGkXzBayXU4/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Tetaesu', 'Temesgen Taniqo', (SELECT id FROM categories WHERE slug = 'habesha'), 'youtube', 'video', '7urT60LnLBU', 'https://www.youtube.com/watch?v=7urT60LnLBU', 'https://www.youtube.com/embed/7urT60LnLBU', 'https://i.ytimg.com/vi/7urT60LnLBU/maxresdefault.jpg', 1, 'approved', 1, 'admin'),
+('Wala Aykeseb (Full Album)', 'Temesgen Taniqo', (SELECT id FROM categories WHERE slug = 'habesha'), 'youtube', 'video', 'pQ-7c7pIIvA', 'https://www.youtube.com/watch?v=pQ-7c7pIIvA', 'https://www.youtube.com/embed/pQ-7c7pIIvA', 'https://i.ytimg.com/vi/pQ-7c7pIIvA/maxresdefault.jpg', 1, 'approved', 1, 'admin');
