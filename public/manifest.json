@@ -1,0 +1,19 @@
+{
+  "name": "Habesha Music & Afrobeat",
+  "short_name": "Habesha Music",
+  "description": "Ethiopian, Habesha, Afrobeat, Amapiano and Gospel music streaming platform.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07060b",
+  "theme_color": "#07060b",
+  "icons": [
+    {
+      "src": "/icon.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
