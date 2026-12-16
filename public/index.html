@@ -933,6 +933,208 @@ render();
 <style>
   #categories, a[href="#categories"] { display: none !important; }
 </style>
+<style>
+  #authBtn { border-color: rgba(212,175,55,.45); color: var(--gold2); display: inline-flex; align-items: center; gap: 6px; }
+  #authBtn img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+  #authModal {
+    position: fixed; inset: 0; z-index: 9999; display: none; place-items: center; padding: 16px;
+    background: rgba(7, 6, 11, 0.78); backdrop-filter: blur(8px);
+  }
+  #authModal.open { display: grid; }
+  .auth-card {
+    width: 100%; max-width: 390px; background: #14111f; color: #f6f2e8;
+    border: 1px solid rgba(212,175,55,.32); border-radius: 20px; padding: 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.6); position: relative;
+  }
+  .auth-close {
+    position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
+    border: 0; background: rgba(255,255,255,.08); color: #f6f2e8; font-size: 18px; cursor: pointer;
+  }
+  .auth-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .auth-tab {
+    flex: 1; padding: 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12);
+    background: transparent; color: #a39db8; font-weight: 600; cursor: pointer;
+  }
+  .auth-tab.active { background: var(--gold); color: #0b0a06; border-color: var(--gold); }
+  .auth-google {
+    width: 100%; padding: 11px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18);
+    background: #ffffff; color: #111; font-weight: 600; font-size: .95rem;
+    display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+  }
+  .auth-or { text-align: center; color: #a39db8; font-size: .8rem; margin: 14px 0; }
+  .auth-field {
+    width: 100%; padding: 11px 14px; margin-bottom: 10px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.14); background: #0e0c16; color: #f6f2e8; font-size: .95rem;
+  }
+  .auth-field:focus { outline: none; border-color: var(--gold); }
+  .auth-submit {
+    width: 100%; padding: 11px; border-radius: 999px; border: 0;
+    background: var(--gold); color: #0b0a06; font-weight: 700; font-size: .98rem; cursor: pointer; margin-top: 4px;
+  }
+  .auth-links { display: flex; justify-content: space-between; margin-top: 10px; font-size: .82rem; color: var(--gold2); }
+  .auth-links button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+  .auth-msg { margin-top: 10px; font-size: .84rem; color: #f87171; min-height: 18px; }
+  .auth-msg.ok { color: #4ade80; }
+</style>
+
+<div id="authModal" aria-hidden="true">
+  <div class="auth-card">
+    <button type="button" class="auth-close" id="authClose" aria-label="Close">×</button>
+    <h3 style="margin:0 0 14px;color:var(--gold2);font-size:1.2rem;" id="authHeading">Welcome Back</h3>
+    <div id="authFormArea">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-mode="signup">Sign Up</button>
+      </div>
+      <button type="button" class="auth-google" id="googleSignInBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-or">or with email</div>
+      <form id="emailAuthForm">
+        <input type="text" id="authName" class="auth-field" placeholder="Full name" style="display:none;" />
+        <input type="email" id="authEmail" class="auth-field" placeholder="Email address" required />
+        <input type="password" id="authPass" class="auth-field" placeholder="Password (min 6 chars)" required minlength="6" />
+        <button type="submit" class="auth-submit" id="authSubmitBtn">Login</button>
+      </form>
+      <div class="auth-links">
+        <button type="button" id="forgotPassBtn">Forgot password?</button>
+      </div>
+    </div>
+    <div id="authProfileArea" style="display:none;text-align:center;">
+      <p id="authUserInfo" style="margin:0 0 16px;color:#d9d5e8;"></p>
+      <button type="button" class="auth-submit" id="signOutBtn" style="background:#ef4444;color:#fff;">Sign Out</button>
+    </div>
+    <div class="auth-msg" id="authMsg"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
+    updateProfile, signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDyRLKNCr4LlIyDN2X907whLB3a2_m-EP4",
+    authDomain: "habesha-music-platform-17ef1.firebaseapp.com",
+    projectId: "habesha-music-platform-17ef1",
+    storageBucket: "habesha-music-platform-17ef1.firebasestorage.app",
+    messagingSenderId: "314113095107",
+    appId: "1:314113095107:web:26d53da8d2a65fda38f976",
+    measurementId: "G-01JRS71KKX"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  const tools = document.querySelector(".tools");
+  const authBtn = document.createElement("button");
+  authBtn.type = "button";
+  authBtn.id = "authBtn";
+  authBtn.className = "pill";
+  authBtn.textContent = "Sign In";
+  if (tools) tools.insertBefore(authBtn, document.getElementById("menuBtn") || null);
+
+  const modal = document.getElementById("authModal");
+  const msg = document.getElementById("authMsg");
+  const formArea = document.getElementById("authFormArea");
+  const profileArea = document.getElementById("authProfileArea");
+  const heading = document.getElementById("authHeading");
+  const nameInput = document.getElementById("authName");
+  const submitBtn = document.getElementById("authSubmitBtn");
+  let mode = "login";
+
+  function setMsg(text, ok) {
+    msg.textContent = text || "";
+    msg.className = ok ? "auth-msg ok" : "auth-msg";
+  }
+
+  authBtn.addEventListener("click", () => { setMsg(""); modal.classList.add("open"); });
+  document.getElementById("authClose").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+  document.querySelectorAll(".auth-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      mode = tab.dataset.mode;
+      document.querySelectorAll(".auth-tab").forEach(t => t.classList.toggle("active", t === tab));
+      nameInput.style.display = mode === "signup" ? "block" : "none";
+      submitBtn.textContent = mode === "signup" ? "Create Account" : "Login";
+      heading.textContent = mode === "signup" ? "Create Account" : "Welcome Back";
+      setMsg("");
+    });
+  });
+
+  document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+    setMsg("");
+    try {
+      await signInWithPopup(auth, provider);
+      modal.classList.remove("open");
+    } catch (err) {
+      if (err.code === "auth/popup-blocked") {
+        await signInWithRedirect(auth, provider);
+      } else {
+        setMsg(err.message.replace("Firebase: ", ""));
+      }
+    }
+  });
+
+  document.getElementById("emailAuthForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    setMsg("");
+    const email = document.getElementById("authEmail").value.trim();
+    const pass = document.getElementById("authPass").value;
+    try {
+      if (mode === "signup") {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const fullName = nameInput.value.trim();
+        if (fullName) await updateProfile(cred.user, { displayName: fullName });
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+      }
+      modal.classList.remove("open");
+    } catch (err) {
+      setMsg(err.message.replace("Firebase: ", ""));
+    }
+  });
+
+  document.getElementById("forgotPassBtn").addEventListener("click", async () => {
+    const email = document.getElementById("authEmail").value.trim();
+    if (!email) return setMsg("Enter your email address first.");
+    try {
+      await sendPasswordResetEmail(auth, email);
+      setMsg("Password reset link sent to your email.", true);
+    } catch (err) {
+      setMsg(err.message.replace("Firebase: ", ""));
+    }
+  });
+
+  document.getElementById("signOutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+    modal.classList.remove("open");
+  });
+
+  getRedirectResult(auth).catch(() => {});
+
+  onAuthStateChanged(auth, user => {
+    if (user) {
+      const label = (user.displayName || user.email || "Account").split(" ")[0];
+      authBtn.innerHTML = (user.photoURL ? `<img src="${user.photoURL}" alt="">` : "") + label;
+      formArea.style.display = "none";
+      profileArea.style.display = "block";
+      heading.textContent = "Your Account";
+      document.getElementById("authUserInfo").textContent = `${user.displayName || ""} (${user.email || ""})`;
+    } else {
+      authBtn.textContent = "Sign In";
+      formArea.style.display = "block";
+      profileArea.style.display = "none";
+      heading.textContent = mode === "signup" ? "Create Account" : "Welcome Back";
+    }
+  });
+</script>
 
 </body>
 </html>
