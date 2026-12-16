@@ -805,6 +805,131 @@ render();
   updateOrder();
 })();
 </script>
+<style>
+  .hm-bar-anim {
+    overflow: visible !important;
+    box-shadow: 0 -8px 32px rgba(212, 175, 55, 0.14), 0 -2px 16px rgba(139, 92, 246, 0.12) !important;
+    transition: box-shadow .4s ease;
+  }
+  .hm-bar-anim.is-playing {
+    box-shadow: 0 -10px 38px rgba(212, 175, 55, 0.28), 0 -4px 24px rgba(139, 92, 246, 0.22) !important;
+  }
+  .hm-bar-anim::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, #a855f7, #38bdf8, #e5c158, transparent);
+    background-size: 200% 100%;
+    opacity: .35;
+    pointer-events: none;
+    animation: hmWave 3.5s linear infinite;
+    animation-play-state: paused;
+  }
+  .hm-bar-anim.is-playing::before {
+    opacity: 1;
+    animation-play-state: running;
+  }
+  @keyframes hmWave {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .hm-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 16px;
+    margin-right: 8px;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .hm-eq i {
+    display: block;
+    width: 3px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #f7df87, #d4af37);
+    box-shadow: 0 0 6px rgba(212, 175, 55, 0.55);
+    animation: hmEq 0.9s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .hm-bar-anim.is-playing .hm-eq i { animation-play-state: running; }
+  .hm-eq i:nth-child(1) { animation-duration: .55s; animation-delay: 0s; }
+  .hm-eq i:nth-child(2) { animation-duration: .75s; animation-delay: .15s; }
+  .hm-eq i:nth-child(3) { animation-duration: .48s; animation-delay: .3s; }
+  .hm-eq i:nth-child(4) { animation-duration: .82s; animation-delay: .1s; }
+  .hm-eq i:nth-child(5) { animation-duration: .62s; animation-delay: .25s; }
+  .hm-eq i:nth-child(6) { animation-duration: .70s; animation-delay: .05s; }
+  .hm-eq i:nth-child(7) { animation-duration: .52s; animation-delay: .2s; }
+  @keyframes hmEq {
+    0% { height: 4px; opacity: .55; }
+    100% { height: 16px; opacity: 1; }
+  }
+  .hm-play-btn {
+    transition: transform .2s ease, box-shadow .3s ease;
+  }
+  .hm-bar-anim.is-playing .hm-play-btn {
+    animation: hmPulse 1.6s ease-out infinite;
+  }
+  @keyframes hmPulse {
+    0% { box-shadow: 0 0 0 0 rgba(229, 193, 88, 0.65), 0 0 14px rgba(212, 175, 55, 0.45); }
+    70% { box-shadow: 0 0 0 14px rgba(229, 193, 88, 0), 0 0 22px rgba(212, 175, 55, 0.6); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 193, 88, 0), 0 0 14px rgba(212, 175, 55, 0.45); }
+  }
+</style>
+<script>
+(function () {
+  function findPlayerBar() {
+    const direct = document.querySelector("#player, .player, #audioBar, .audio-bar, .mini-player, .dock");
+    if (direct) return direct;
+    const all = Array.from(document.querySelectorAll("div, section, aside"));
+    return all.find(el => {
+      const s = getComputedStyle(el);
+      return s.position === "fixed" && parseInt(s.bottom, 10) <= 10 && el.offsetHeight >= 45 && el.querySelector("button");
+    });
+  }
+
+  function setupAnim() {
+    const bar = findPlayerBar();
+    if (!bar || bar.dataset.hmAnim) return;
+    bar.dataset.hmAnim = "1";
+    bar.classList.add("hm-bar-anim");
+
+    const titleEl = bar.querySelector("#pTitle, .p-title, .player-title, .title, b, strong") ||
+      Array.from(bar.querySelectorAll("div, span, p")).find(el => !el.querySelector("button, input") && el.textContent.trim().length > 0 && !/^\d+:\d+$/.test(el.textContent.trim()));
+    if (titleEl && !bar.querySelector(".hm-eq")) {
+      const eq = document.createElement("span");
+      eq.className = "hm-eq";
+      eq.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i><i></i>";
+      titleEl.insertBefore(eq, titleEl.firstChild);
+    }
+
+    const btns = Array.from(bar.querySelectorAll("button"));
+    const playBtn = bar.querySelector("#pPlay, .p-play, .play-btn") ||
+      btns.find(b => {
+        const bg = getComputedStyle(b).backgroundColor;
+        return bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent";
+      }) || btns[1] || btns[0];
+    if (playBtn) playBtn.classList.add("hm-play-btn");
+
+    document.addEventListener("play", e => {
+      if (e.target && e.target.tagName === "AUDIO") bar.classList.add("is-playing");
+    }, true);
+    document.addEventListener("pause", e => {
+      if (e.target && e.target.tagName === "AUDIO") bar.classList.remove("is-playing");
+    }, true);
+    document.addEventListener("ended", e => {
+      if (e.target && e.target.tagName === "AUDIO") bar.classList.remove("is-playing");
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupAnim);
+  } else {
+    setupAnim();
+  }
+})();
+</script>
 
 </body>
 </html>
