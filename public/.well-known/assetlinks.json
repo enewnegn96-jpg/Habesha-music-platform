@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.habesha_music_platform.twa",
+        "sha256_cert_fingerprints": ["43:BF:AF:32:32:8B:D3:D2:87:7D:65:68:51:9C:AB:72:94:E9:03:49:B6:09:7B:89:C0:6C:06:8F:82:1A:D1:E9"]
+      }
+    }]
