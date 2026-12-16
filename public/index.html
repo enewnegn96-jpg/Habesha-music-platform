@@ -771,6 +771,35 @@ render();
   sync();
 })();
 </script>
+<script>
+(function () {
+  const q = document.getElementById("q");
+  const lib = document.getElementById("library");
+  if (!q || !lib || !lib.parentNode) return;
+
+  const parent = lib.parentNode;
+  const anchor = document.createComment("lib-anchor");
+  parent.insertBefore(anchor, lib);
+
+  let wasSearching = false;
+  function updateOrder() {
+    const searching = q.value.trim().length > 0;
+    if (searching) {
+      const topTarget = parent.querySelector(".hero, section, #categories");
+      if (topTarget && topTarget !== lib) {
+        parent.insertBefore(lib, topTarget);
+      }
+      if (!wasSearching) window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (anchor.parentNode) {
+      anchor.parentNode.insertBefore(lib, anchor.nextSibling);
+    }
+    wasSearching = searching;
+  }
+
+  q.addEventListener("input", updateOrder);
+  updateOrder();
+})();
+</script>
 
 </body>
 </html>
