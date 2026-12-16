@@ -677,7 +677,6 @@ render();
 </footer>
 <footer style="text-align:center; padding:18px 12px 95px; color:#a1a1aa; font-size:13px;">
   © 2026 Habesha Music · Developed by <strong style="color:#e5c158;">Liyuneh Mebrahitu</strong>
-</footer>
 <script>
 (function () {
   if (!("mediaSession" in navigator)) return;
@@ -718,6 +717,58 @@ render();
       activeAudio.currentTime = details.seekTime;
     }
   });
+})();
+</script>
+<style>
+  .topin { height: auto; min-height: 76px; padding: 10px 0; }
+  .search { position: relative; flex: 1 1 360px; max-width: 480px; min-width: 240px; }
+  .search svg { left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--gold2); pointer-events: none; z-index: 2; }
+  .search input {
+    width: 100%; height: 50px; padding: 0 2.75rem 0 2.85rem;
+    border-radius: 999px; border: 1px solid rgba(212, 175, 55, .32);
+    background: var(--bg2); color: var(--txt); font-size: .95rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, .18); }
+  .search-clear {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border-radius: 50%; border: 0;
+    background: rgba(255, 255, 255, .08); color: var(--txt);
+    display: none; place-items: center; font-size: 16px; line-height: 1; cursor: pointer;
+  }
+  .search-clear.show { display: grid; }
+  .search-clear:hover { background: rgba(212, 175, 55, .25); color: var(--gold2); }
+
+  @media (max-width: 860px) {
+    html { scroll-padding-top: 135px; }
+    .topin { flex-wrap: wrap; gap: .6rem; row-gap: 10px; padding: 10px 0 12px; }
+    .logo { margin-right: auto; }
+    .tools { margin-left: auto; flex-wrap: wrap; }
+    .search { order: 10; flex: 1 1 100%; width: 100%; max-width: 100%; min-width: 0; }
+    .search input { height: 50px; font-size: 1rem; }
+  }
+</style>
+<script>
+(function () {
+  const q = document.getElementById("q");
+  const box = q && q.closest(".search");
+  if (!q || !box || box.querySelector(".search-clear")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "search-clear";
+  btn.setAttribute("aria-label", "Clear search");
+  btn.textContent = "×";
+  box.appendChild(btn);
+  const sync = () => btn.classList.toggle("show", q.value.length > 0);
+  q.addEventListener("input", sync);
+  btn.addEventListener("click", () => {
+    q.value = "";
+    sync();
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    q.focus();
+  });
+  sync();
 })();
 </script>
 
