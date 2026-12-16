@@ -255,6 +255,7 @@ app.delete('/api/admin/songs/:id', requireAdmin, (req, res) => {
   if (!info.changes) return res.status(404).json({ error: 'Not found' });
   res.json({ ok: true });
 });
+require('./spotify-search')(app);
 
 /* ---------- Static site ---------- */
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
