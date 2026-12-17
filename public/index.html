@@ -1140,13 +1140,18 @@ render();
 <style>
   #audBox {
     display: none; margin: 1rem auto 1.4rem; padding: 1rem; border-radius: 16px;
-    border: 1px solid rgba(212,175,55,.28); background: rgba(20,17,31,.92);
+    border: 1px solid rgba(212,175,55,.28); background: rgba(20,17,31,.94);
     max-width: var(--max, 1180px); width: calc(100% - 2rem);
   }
   #audBox.show { display: block; }
   .aud-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; gap: .5rem; }
   .aud-head h3 { margin: 0; font-size: .95rem; color: var(--gold2); letter-spacing: .04em; }
-  .aud-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .65rem; }
+  .aud-right { display: flex; align-items: center; gap: 8px; }
+  .aud-close {
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.08); color: #f6f2e8; font-size: 16px; cursor: pointer; display: grid; place-items: center;
+  }
+  .aud-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .65rem; max-height: 360px; overflow-y: auto; }
   .aud-card {
     display: flex; align-items: center; gap: .7rem; padding: .55rem; border-radius: 12px;
     background: var(--bg2); border: 1px solid rgba(255,255,255,.08); color: var(--txt);
@@ -1157,12 +1162,21 @@ render();
   .aud-info { min-width: 0; flex: 1; }
   .aud-info b { display: block; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .aud-info span { display: block; font-size: .76rem; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aud-stop {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(239,68,68,.5);
+    background: rgba(239,68,68,.15); color: #fca5a5; font-size: .76rem; cursor: pointer; display: none;
+  }
+  .aud-stop.show { display: inline-block; }
 </style>
 
 <div id="audBox">
   <div class="aud-head">
     <h3>AUDIO STREAM (MP3)</h3>
-    <span id="audStatus" style="font-size:.8rem;color:var(--mute);"></span>
+    <div class="aud-right">
+      <button type="button" class="aud-stop" id="audStopBtn">■ Stop</button>
+      <span id="audStatus" style="font-size:.8rem;color:var(--mute);"></span>
+      <button type="button" class="aud-close" id="audCloseBtn" aria-label="Close">×</button>
+    </div>
   </div>
   <div class="aud-grid" id="audGrid"></div>
 </div>
@@ -1174,10 +1188,13 @@ render();
   const box = document.getElementById("audBox");
   const grid = document.getElementById("audGrid");
   const statusEl = document.getElementById("audStatus");
+  const closeBtn = document.getElementById("audCloseBtn");
+  const stopBtn = document.getElementById("audStopBtn");
   if (!q || !lib || !box) return;
 
   lib.parentNode.insertBefore(box, lib);
   let timer = null;
+  let activeUrl = "";
   const audAudio = new Audio();
   audAudio.preload = "none";
 
@@ -1185,10 +1202,39 @@ render();
     return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function playAudius(url, title, artist, thumb) {
+  function stopAudius() {
+    audAudio.pause();
+    audAudio.currentTime = 0;
+    activeUrl = "";
+    stopBtn.classList.remove("show");
+    grid.querySelectorAll(".aud-card").forEach(c => {
+      c.classList.remove("active");
+      const b = c.querySelector("b");
+      if (b) b.textContent = "▶ " + c.dataset.title;
+    });
+    const bar = document.querySelector(".hm-bar-anim");
+    if (bar) bar.classList.remove("is-playing");
+  }
+
+  function toggleAudius(card) {
+    const url = card.dataset.stream;
+    if (activeUrl === url && !audAudio.paused) {
+      audAudio.pause();
+      card.querySelector("b").textContent = "▶ " + card.dataset.title;
+      return;
+    }
     document.querySelectorAll("audio").forEach(a => { if (a !== audAudio) a.pause(); });
-    audAudio.src = url;
+    if (activeUrl !== url) {
+      audAudio.src = url;
+      activeUrl = url;
+    }
     audAudio.play().catch(() => {});
+    grid.querySelectorAll(".aud-card").forEach(c => {
+      c.classList.toggle("active", c === card);
+      const b = c.querySelector("b");
+      if (b) b.textContent = (c === card ? "⏸ " : "▶ ") + c.dataset.title;
+    });
+    stopBtn.classList.add("show");
 
     const bar = document.querySelector(".hm-bar-anim") || document.querySelector("#player, .player, .dock");
     if (bar) {
@@ -1197,14 +1243,14 @@ render();
         Array.from(bar.querySelectorAll("div, span, p")).find(el => !el.querySelector("button, input") && !/^\d+:\d+$/.test(el.textContent.trim()));
       if (tEl) {
         const eq = tEl.querySelector(".hm-eq");
-        tEl.textContent = `${title} — ${artist}`;
+        tEl.textContent = `${card.dataset.title} — ${card.dataset.artist}`;
         if (eq) tEl.insertBefore(eq, tEl.firstChild);
       }
     }
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title, artist, album: "Habesha Music",
-        artwork: thumb ? [{ src: thumb, sizes: "480x480", type: "image/jpeg" }] : []
+        title: card.dataset.title, artist: card.dataset.artist, album: "Habesha Music",
+        artwork: card.dataset.thumb ? [{ src: card.dataset.thumb, sizes: "480x480", type: "image/jpeg" }] : []
       });
       navigator.mediaSession.playbackState = "playing";
     }
@@ -1218,6 +1264,23 @@ render();
     const bar = document.querySelector(".hm-bar-anim");
     if (bar) bar.classList.add("is-playing");
   });
+  audAudio.addEventListener("ended", stopAudius);
+
+  closeBtn.addEventListener("click", () => {
+    stopAudius();
+    box.classList.remove("show");
+    grid.innerHTML = "";
+  });
+  stopBtn.addEventListener("click", stopAudius);
+
+  document.addEventListener("click", e => {
+    const playBtn = e.target.closest(".hm-play-btn");
+    if (playBtn && activeUrl) {
+      e.stopImmediatePropagation();
+      if (audAudio.paused) audAudio.play().catch(() => {});
+      else audAudio.pause();
+    }
+  }, true);
 
   async function searchAudius(term) {
     if (term.length < 2) {
@@ -1228,9 +1291,9 @@ render();
     box.classList.add("show");
     statusEl.textContent = "Searching MP3...";
     try {
-      const res = await fetch(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(term)}&app_name=HabeshaMusic`);
+      const res = await fetch(`https://api.audius.co/v1/tracks/search?query=${encodeURIComponent(term)}&limit=15&app_name=HabeshaMusic`);
       const json = await res.json();
-      const tracks = Array.isArray(json.data) ? json.data.slice(0, 8) : [];
+      const tracks = Array.isArray(json.data) ? json.data.slice(0, 15) : [];
       statusEl.textContent = tracks.length ? `${tracks.length} MP3 found` : "No MP3 found";
       grid.innerHTML = tracks.map(t => {
         const art = (t.artwork && (t.artwork["480x480"] || t.artwork["150x150"])) || "/icon-192.png";
@@ -1248,10 +1311,7 @@ render();
 
   grid.addEventListener("click", e => {
     const card = e.target.closest(".aud-card");
-    if (!card) return;
-    grid.querySelectorAll(".aud-card").forEach(c => c.classList.remove("active"));
-    card.classList.add("active");
-    playAudius(card.dataset.stream, card.dataset.title, card.dataset.artist, card.dataset.thumb);
+    if (card) toggleAudius(card);
   });
 
   q.addEventListener("input", () => {
